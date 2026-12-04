@@ -11,7 +11,7 @@ The blocked set and duplicate search were rechecked on 2026-10-30; no blocker ch
 updated 2026-11-13 after EXPO entered the catalog and Bragglite draft implementation PR #16
 opened. Updated 2026-11-20 after XCAPE entered the catalog and issue #19 was opened, XRDiff's
 paper-linked code became public, and the molecular-crystal PXRD Space Group Predictor was cataloged.
-Updated again 2026-11-20 when the single-phase Bragglite wrapper (PR #16) was merged. Updated 2026-11-27 after XRDiff released its datasets on Zenodo; it remains blocked on the missing checkpoint.
+Updated again 2026-11-20 when the single-phase Bragglite wrapper (PR #16) was merged. Updated 2026-11-27 after XRDiff released its datasets on Zenodo; it remains blocked on the missing checkpoint. The blocked set and duplicate search were rechecked on 2026-12-04; no blocker changed.
 
 ## Wrapped (status in each manifest: verified, reproduced, or limited)
 
@@ -66,7 +66,7 @@ Scope: general inorganic materials. Models specialized to one material class are
 |-------|--------|
 | RealPXRD-Solver | Training and sampling code only; no released checkpoint. |
 | PXRDGen | Code and weights only inside a CodeOcean capsule. |
-| XRDiff | Paper-linked MIT [training and evaluation code](https://github.com/learningmatter-mit/XRDiff) and, since 2026-11-26, its CC BY 4.0 [training and RRUFF evaluation splits](https://doi.org/10.5281/zenodo.24571197) are public, but no trained checkpoint is released, so a wrapper would have to train the model first (checked 2026-11-27). |
+| XRDiff | Paper-linked MIT [training and evaluation code](https://github.com/learningmatter-mit/XRDiff) and, since 2026-11-26, its CC BY 4.0 [training and RRUFF evaluation splits](https://doi.org/10.5281/zenodo.24571197) are public, but no trained checkpoint is released, so a wrapper would have to train the model first (checked 2026-12-04). |
 | AGAPI-XRD | Agent/web service; its reproducibility repository (atomgptlab/agapixrd) has no license, needs an AGAPI key and external databases, and ships no standalone model. |
 | CrystalNet (deep-crystallography) | No license; no released weights found. |
 | PXtal | No public code, pretrained encoders, or prepared paired datasets were found on 2026-10-16. |
