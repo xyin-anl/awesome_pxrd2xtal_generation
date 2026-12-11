@@ -1,7 +1,7 @@
 {
   "$schema": "./resources.schema.json",
   "schema_version": 2,
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-11",
   "website_url": "https://nodeology.ai/resources/pxrd2xtal",
   "inference_order": [
     "uni3dar",
@@ -605,7 +605,7 @@
       "name": "Xrd2Mof",
       "category": "core_solver",
       "scope_relation": "direct_pxrd",
-      "verified_at": "2026-10-05",
+      "verified_at": "2026-12-11",
       "year": "2025/2026",
       "inputs_target": "PXRD + metal-node and organic-linker priors → atomic MOF structure",
       "method": "Stable-Diffusion framework with a coarse-grained MOF representation and atomic assembly",
@@ -1007,6 +1007,26 @@
       "artifact_note": "The MIT source provides the pxrd-sg predict, run, and rank commands, documentation that maps each manuscript step to code, and an agent skill. One 19.4 MB classifier checkpoint, one of the paper's five training seeds, is public; the author has authorized its distribution, but its formal license is pending and the MIT license does not cover it. Full runs need a separately installed BOMLIP-CSP engine, a pinned ChemBERTa-100M-MLM revision, the academic-use MACE-OFF23-small potential, and an NVIDIA GPU; Linux x86-64 is the only tested platform, and the current command line accepts only 1.54184 Å data; optional packing validation needs a CSD license. Training data, licensed CSD and PDF records, and the paper's candidate pools are not in the repository, so candidate generation cannot be reproduced exactly; the authors report that ranking their recorded pools reproduces the per-system outcomes. The preprint full text was blocked to the audit client, so paper claims here come from its registered abstract and the repository's paper-to-code map"
     },
     {
+      "id": "prism",
+      "name": "PRISM",
+      "category": "core_solver",
+      "scope_relation": "direct_pxrd",
+      "verified_at": "2026-12-11",
+      "year": "2026",
+      "inputs_target": "PXRD profile (2θ, intensity, wavelength) + chemical input (a 2D molecular graph for molecular solids, a reduced stoichiometry for inorganic solids, or a periodic quotient topology for polymers and frameworks); space group optional → crystal structure",
+      "method": "A multimodal space-group, Z, and Wyckoff hypothesis predictor and a symmetry-manifold flow-matching generator guided by forward-diffraction calculations at every step, run inside a closed-loop agent that prunes or mutates symmetry hypotheses, resamples conformations, anchors cells by differentiable Pawley fitting, and refines and ranks candidates",
+      "reported_performance": "On a frozen benchmark of 1,000 crystals with simulated patterns (454 0D organic, 252 inorganic, 154 1D polymer, and 140 2D/3D framework), blind PRISM with early stopping solves 53.7% (Top-1 within 2 Å heavy-atom packing RMSD), at 53 s per target as calibrated on a 100-crystal single-A800 timing panel, and the generator alone reaches 69.3% Top-1 when the true symmetry is supplied (1,024 samples). On 206 unseen measured COD patterns (87 synchrotron, 119 laboratory), with PRISM on one NVIDIA A800-80GB GPU and a 1,800 s budget per target, blind PRISM solves 44.7% and 50.5% with known space groups; under the same budget and chemical inputs, given up to eight pre-indexed lattice and space-group hypotheses, GALLOP-Pawley peaks at 13.1% (at 120 s) and CPU FOX parallel tempering reaches 6.3% (at 1,800 s)",
+      "paper_links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.11138",
+          "role": "paper"
+        }
+      ],
+      "artifact_links": [],
+      "artifact_note": "The preprint (2026-12-07) states that source code, the four trained checkpoints, and closed-loop evaluation scripts will be released at https://github.com/WENDI-CAI/PRISM upon publication; that repository returned 404 on 2026-12-11. Training used about 1.15 million structures led by the CSD, which the authors cannot redistribute"
+    },
+    {
       "id": "attention-is-not-all-you-need-for-diffraction",
       "name": "Attention Is Not All You Need for Diffraction",
       "category": "pipeline_module",
@@ -1147,12 +1167,17 @@
       "verified_at": "2026-12-04",
       "year": "2026",
       "task": "Space-group classification from PXRD with simulated-to-experimental physics-informed augmentation",
-      "method": "A 230-class Swin-T classifier trained on SIMPOD-derived radial images with peak broadening, texture, background, zero-shift, and counting-noise augmentations",
-      "reported_result": "The author manuscript, reported as accepted at IEEE ONCON 2026, gives experimental Top-5 accuracy of 6/20 for the clean two-fold ensemble, 11/20 with augmentation, and 7/20 for an input-blind class-prior baseline; synthetic Top-5 decreases from 82.92% to 79.63%. The 20 measured patterns informed development rather than serving as a sealed test set. The primary fold-0 paired comparison has exact two-sided McNemar p = 0.0625, so the direction is suggestive but does not meet a 0.05 significance threshold",
+      "method": "A 230-class Swin-T classifier trained on SIMPOD-derived radial images with peak broadening, texture, background, zero-shift, and counting-noise augmentations; the journal extension trains a Swin Transformer and a one-dimensional convolutional network on patterns simulated from COD structures, with and without augmentation, over five seeds",
+      "reported_result": "The author manuscript, reported as accepted at IEEE ONCON 2026, gives experimental Top-5 accuracy of 6/20 for the clean two-fold ensemble, 11/20 with augmentation, and 7/20 for an input-blind class-prior baseline; synthetic Top-5 decreases from 82.92% to 79.63%. The 20 measured patterns informed development rather than serving as a sealed test set. The primary fold-0 paired comparison has exact two-sided McNemar p = 0.0625, so the direction is suggestive but does not meet a 0.05 significance threshold. The single-author journal-extension preprint (ChemRxiv, 2026-12-08) scores 55 hash-locked models once under a preregistered protocol, without label access, on 1,104 measured opXRD and RRUFF patterns (one per structure cluster): augmentation raised top-5 space-group accuracy from 37.4% to 50.5% (+13.1 points, 95% interval +10.9 to +15.2) in the primary comparison, by +22.0 points on the 327 patterns with no formula-and-space-group match in training, and by +28.5 points for the one-dimensional network; removing peak broadening or background from the augmentation lowered accuracy by 8.6 and 9.0 points",
       "paper_links": [
         {
           "label": "author manuscript",
           "url": "https://github.com/Kishan-No1/pxrd-physics-augmentation/blob/main/paper.pdf",
+          "role": "paper"
+        },
+        {
+          "label": "ChemRxiv journal-extension preprint",
+          "url": "https://doi.org/10.26434/chemrxiv.15013534/v1",
           "role": "paper"
         }
       ],
@@ -1173,18 +1198,18 @@
           "role": "model"
         }
       ],
-      "artifact_note": "On 2026-12-04 the repository released the training, scoring, and analysis code under MIT in `code/`, with Kishan Paschapur's single-author journal extension, submitted to the Journal of Applied Crystallography, which re-tests the result on a preregistered cohort of 1,759 measured opXRD and RRUFF patterns. That extension's checkpoints (3.9 GB), cohort manifest and labels, and per-pattern predictions are a separate CC BY 4.0 Zenodo record; the measured patterns must be fetched from opXRD and RRUFF. The journal manuscript is not public, so its results are not reported here. The repository root still has no license, and the 20 measured patterns behind the conference result remain private"
+      "artifact_note": "On 2026-12-04 the repository released the training, scoring, and analysis code under MIT in `code/`, with Kishan Paschapur's single-author journal extension, submitted to the Journal of Applied Crystallography, which re-tests the result on measured opXRD and RRUFF patterns assembled under a preregistered rule (the cohort archive lists 1,759 patterns; the preprint scores 1,104, one per structure cluster). That extension's checkpoints (3.9 GB), cohort manifest and labels, and per-pattern predictions are a separate CC BY 4.0 Zenodo record; the measured patterns must be fetched from opXRD and RRUFF. Its preprint was posted on ChemRxiv on 2026-12-08. The repository root still has no license, and the 20 measured patterns behind the conference result remain private"
     },
     {
       "id": "phigen",
       "name": "PhiGen",
       "category": "pipeline_module",
       "scope_relation": "powder_derived",
-      "verified_at": "2026-12-04",
+      "verified_at": "2026-12-11",
       "year": "2026",
       "task": "Phase prediction from indexed powder-derived structure-factor amplitudes with a known unit cell and space group; not raw-profile PXRD-to-structure inference",
       "method": "Invariant-constrained generative phase prediction using a separately trained 3 Å zeolite powder branch, followed by Superflip phase extension; the experimental workflow obtains amplitudes by Le Bail fitting",
-      "reported_result": "On 1,854 held-out simulated 3 Å zeolite powder datasets with modelled reflection overlap, the preprint reports 84.2% framework-map recovery at CC >= 0.7 versus 1.0% for Superflip. Experimental ZSM-25 and TNU-9 are phase-seeding demonstrations; one of 4 and one of 40 seeds, respectively, led to recovery after phase extension, and the paper does not establish reference-free selection of the successful seed. The broader 210-space-group results use calculated 1 Å reflections and are not powder evidence. The main text does not state whether the zeolite success rate uses best-of-N reference selection, and the supplement was not inspected",
+      "reported_result": "On 1,854 held-out simulated 3 Å zeolite powder datasets with modelled reflection overlap, version 2 of the preprint (2026-12-10) reports 84.2% framework-map recovery at CC >= 0.7 when the best of 20 PhiGen draws is chosen by correlation with the reference map (a single draw averages CC of about 0.54), versus 1.0% for Superflip's internally selected map. Experimental ZSM-25 and TNU-9 are phase-seeding demonstrations: one of 4 and one of 40 seeds, respectively, led to recovery after Superflip phase extension; the TNU-9 endpoint was picked as the only map showing a connected framework on visual inspection, and the authors leave the success rate for an unknown powder to be determined. The broader 210-space-group results use calculated 1 Å reflections and are not powder evidence",
       "paper_links": [
         {
           "label": "arXiv",
@@ -1193,7 +1218,7 @@
         }
       ],
       "artifact_links": [],
-      "artifact_note": "The preprint states that code and datasets will be available after publication; no public implementation or model release was verified on 2026-10-05"
+      "artifact_note": "Version 2 of the preprint still states that code and datasets will be available once the paper is published; no public implementation or model release was found on 2026-12-11"
     },
     {
       "id": "hyphid",
@@ -1369,10 +1394,10 @@
       "name": "XCCP",
       "category": "pipeline_module",
       "scope_relation": "direct_pxrd",
-      "verified_at": "2026-10-05",
+      "verified_at": "2026-12-11",
       "year": "2026",
       "task": "Contrastive PXRD-candidate matching and space-group identification",
-      "method": "Dual-expert PXRD/candidate encoder with Kolmogorov-Arnold Network components",
+      "method": "Contrastive alignment of a dual-expert XRD encoder (small-angle and wide-angle branches fused by a Kolmogorov-Arnold Network head) with a CGCNN-based crystal encoder",
       "reported_result": "Top-1 structure retrieval: 46.42% without elemental priors; 88.98% with elemental pre-screening; space-group accuracy up to 93.39% with composition filtering",
       "paper_links": [
         {
@@ -1388,12 +1413,12 @@
           "role": "data"
         },
         {
-          "label": "22 MPEA CIFs",
+          "label": "22 MPEA structure files (VASP format)",
           "url": "https://github.com/George-JieXIONG/Materials-Dataset/tree/main/XRD-Files",
           "role": "data"
         }
       ],
-      "artifact_note": "No public source code was verified on 2026-10-05"
+      "artifact_note": "No public source code was found on 2026-12-11; the article has no code-availability statement"
     },
     {
       "id": "aidex-r2",
@@ -1446,7 +1471,7 @@
       "name": "RADAR-PD",
       "category": "pipeline_module",
       "scope_relation": "multimodal_pxrd",
-      "verified_at": "2026-10-05",
+      "verified_at": "2026-12-11",
       "year": "2026",
       "task": "Automated phase identification and quantification for X-ray and neutron powder diffraction",
       "method": "Coarse-Q neural candidate screening + lattice nudging + staged GSAS-II Rietveld verification",
@@ -1595,7 +1620,7 @@
       "name": "AriadneX",
       "category": "pipeline_module",
       "scope_relation": "direct_pxrd",
-      "verified_at": "2026-10-16",
+      "verified_at": "2026-12-11",
       "year": "2026",
       "task": "Known-phase assignment and unknown-phase anomaly recovery from high-throughput multiphase PXRD",
       "method": "Chemistry-specific diffraction-basis construction and mixed-integer unmixing with crystallographic and optimal-transport-inspired constraints, aided by a PXRD-patch Transformer",
@@ -1631,7 +1656,7 @@
       "name": "XDecomposer",
       "category": "pipeline_module",
       "scope_relation": "direct_pxrd",
-      "verified_at": "2026-10-16",
+      "verified_at": "2026-12-11",
       "year": "2026",
       "task": "Prior-free set decomposition, phase retrieval, and normalized-pattern mixing-coefficient estimation for multiphase PXRD",
       "method": "Query-based blind source separation with permutation-invariant set prediction, activity slots, and physics-consistent mixture reconstruction",
@@ -1665,14 +1690,14 @@
           "role": "data"
         }
       ],
-      "artifact_note": "Both repositories are MIT-licensed. The paper-linked repository publishes the approximately 799 MB V_0.0.1 checkpoint and MP500.db; the Gan Jiang repository adds a documented notebook, FastAPI service, and local browser interface. Because mixtures are constructed from max-normalized component patterns without scale-factor calibration, the reported mixing coefficients should not be read as quantitative mass fractions. The app's default checkpoint directory intentionally begins with a space and retains the upstream 'sepration' spelling"
+      "artifact_note": "Both repositories are MIT-licensed. The paper-linked repository publishes the approximately 799 MB V_0.0.1 checkpoint and MP500.db; the Gan Jiang repository publishes its own checkpoint archive (m_0.0.1, 76 bytes larger) and MP500.db (d_0.0.1, same size) releases and adds a documented notebook, FastAPI service, and local browser interface. Because mixtures are constructed from max-normalized component patterns without scale-factor calibration, the reported mixing coefficients should not be read as quantitative mass fractions. The app's default checkpoint directory intentionally begins with a space and retains the upstream 'sepration' spelling"
     },
     {
       "id": "phasematcher",
       "name": "PhaseMatcher",
       "category": "pipeline_module",
       "scope_relation": "direct_pxrd",
-      "verified_at": "2026-10-16",
+      "verified_at": "2026-12-11",
       "year": "2026",
       "task": "Complete phase-set identification plus contribution and residual reconstruction from mixed PXRD",
       "method": "Autoregressive phase prediction with joint physics-guided re-estimation of all selected phase contributions after each step",
@@ -1685,7 +1710,7 @@
         }
       ],
       "artifact_links": [],
-      "artifact_note": "No public code, checkpoints, or PhaseMix-135K download were linked from the paper or found in exact official-repository searches on 2026-10-16; the authors say implementation is planned after acceptance"
+      "artifact_note": "No public code, checkpoints, or PhaseMix-135K download were linked from the paper or found in exact official-repository searches on 2026-12-11; the authors say implementation is planned after acceptance"
     },
     {
       "id": "gan-jiang",
@@ -1805,7 +1830,7 @@
       "name": "PXtal",
       "category": "pipeline_module",
       "scope_relation": "direct_pxrd",
-      "verified_at": "2026-10-16",
+      "verified_at": "2026-12-11",
       "year": "2026",
       "task": "PXRD-to-crystal candidate retrieval and transferable PXRD/crystal representation learning",
       "method": "Dual PXRD/crystal encoders aligned with unbalanced optimal transport and coupling-level generalized Kullback-Leibler supervision",
@@ -1818,7 +1843,7 @@
         }
       ],
       "artifact_links": [],
-      "artifact_note": "No public code, pretrained encoders, or prepared paired datasets were linked from the preprint or found in exact official-repository searches on 2026-10-16; the million-pair experiments used a 16-GPU, four-node setup"
+      "artifact_note": "No public code, pretrained encoders, or prepared paired datasets were linked from the preprint or found in exact official-repository searches on 2026-12-11; the million-pair experiments used a 16-GPU, four-node setup"
     },
     {
       "id": "automation-of-rietveld-refinement-through-machine-learning",
@@ -1958,15 +1983,15 @@
       "name": "RealBind",
       "category": "dataset",
       "scope_relation": "multimodal_pxrd",
-      "verified_at": "2026-10-05",
+      "verified_at": "2026-12-11",
       "size": "3,288 structures; 1,468 measured PXRD queries; 16,005 measured Raman spectra",
       "sim_exp": "Exp queries + Sim candidate/training patterns",
       "format": "CSV manifests + NPZ arrays + trained checkpoints + rebuild/evaluation code",
-      "notes": "Leakage-controlled, single-phase structure-retrieval benchmark with prototype- and composition-held-out splits. On its 492-candidate prototype-held-out PXRD library, the preprint reports Recall@10 of 78.5% for simulated queries but 5.3% for measured queries from the same baseline; model-free masked correlation reaches 82.8%. The MIT/CC-BY-4.0 release includes per-query protocols, results, a miniature smoke test, and checkpoints, but opXRD/RRUFF-derived measured arrays must be rebuilt under their source terms. The bundled 104-query smoke test passed in this audit; full-data results were checked against release metadata but not rerun",
+      "notes": "Leakage-controlled, single-phase structure-retrieval benchmark with prototype- and composition-held-out splits. On its 492-candidate prototype-held-out PXRD library, the preprint reports Recall@10 of 78.5% for simulated queries but 5.3% for measured queries from the same baseline; model-free masked correlation reaches 82.8%. The MIT/CC-BY-4.0 release includes per-query protocols, results, a miniature smoke test, and checkpoints, but opXRD/RRUFF-derived measured arrays must be rebuilt under their source terms. The bundled 104-query smoke test passed in the 2026-10-05 audit; full-data results were checked against release metadata but not rerun",
       "resource_links": [
         {
           "label": "ChemRxiv",
-          "url": "https://doi.org/10.26434/chemrxiv.15009668/v1",
+          "url": "https://doi.org/10.26434/chemrxiv.15009668/v2",
           "role": "paper"
         },
         {
@@ -2237,11 +2262,11 @@
       "name": "Crystallography Open Database structure source",
       "category": "dataset",
       "scope_relation": "supporting",
-      "verified_at": "2026-10-05",
+      "verified_at": "2026-12-11",
       "size": "Query-dependent",
       "sim_exp": "Structure database; optional experimental records",
       "format": "CIF; diffraction/profile fields where deposited",
-      "notes": "COD is primarily an open crystal-structure database used by SIMPOD and XRD-Rust for simulated-PXRD generation and by xrdkit for candidate search. Structure factors or powder diffractograms are optional per-entry deposits, so this row does not claim a defined experimental-PXRD subset",
+      "notes": "COD is primarily an open crystal-structure database used by SIMPOD and XRD-Rust for simulated-PXRD generation and by xrdkit for candidate search. Structure factors or powder diffractograms are optional per-entry deposits (the PRISM preprint draws 206 measured powder scans from COD entries), so this row does not claim a defined experimental-PXRD subset",
       "resource_links": [
         {
           "label": "COD",
@@ -2490,7 +2515,7 @@
       "name": "pymatgen XRDCalculator",
       "category": "utility",
       "scope_relation": "direct_pxrd",
-      "verified_at": "2026-10-05",
+      "verified_at": "2026-12-11",
       "task": "PXRD simulation from CIF / structure",
       "notes": "Widely used baseline for simulated pattern generation",
       "resource_links": [
@@ -2553,9 +2578,9 @@
       "name": "kaisetsu",
       "category": "utility",
       "scope_relation": "multimodal_pxrd",
-      "verified_at": "2026-10-16",
+      "verified_at": "2026-12-11",
       "task": "Rietveld, Le Bail, and Pawley refinement plus pair-distribution-function and maximum-entropy analysis",
-      "notes": "MIT-licensed Japanese-first Python/Windows application with source, command-line and graphical interfaces, and packaged v0.1.13 releases. Repository validation documents compare selected structure factors, profiles, refinements, pair-distribution fits, and time-of-flight neutron results with GSAS-II or diffpy.pdffit2. This is an alpha-stage, rapidly changing project without a paper or independent experimental certification; the v0.1.13 notes disclose fixes for five result-affecting defects. The LICENSE file and package metadata say MIT, although one stale README section still says the license is undecided",
+      "notes": "MIT-licensed Japanese-first Python/Windows application with source, command-line and graphical interfaces, and packaged releases through v0.1.17 (2026-10-19). Repository validation documents compare selected structure factors, profiles, refinements, pair-distribution fits, and time-of-flight neutron results with GSAS-II or diffpy.pdffit2. This is an alpha-stage, rapidly changing project without a paper or independent experimental certification; the v0.1.13 and v0.1.14 notes disclose fixes for five and eight result-affecting defects, v0.1.15 corrects swapped Kα2 intensity-ratio and polarization fields read from legacy GSAS .prm files, v0.1.16 fixes GUI operations that silently changed values and makes GUI standard-procedure results match the command line, and v0.1.17 changes only packaging. The LICENSE file, package metadata, and README now all say MIT",
       "resource_links": [
         {
           "label": "kinjo-tohoku/kaisetsu",
@@ -2563,8 +2588,8 @@
           "role": "tool"
         },
         {
-          "label": "v0.1.13 release",
-          "url": "https://github.com/kinjo-tohoku/kaisetsu/releases/tag/v0.1.13",
+          "label": "v0.1.17 release",
+          "url": "https://github.com/kinjo-tohoku/kaisetsu/releases/tag/v0.1.17",
           "role": "tool"
         },
         {
@@ -2659,7 +2684,7 @@
       "scope_relation": "direct_pxrd",
       "verified_at": "2026-11-27",
       "task": "Interactive PXRD phase search-match, Le Bail cell and profile refinement, residual inspection, and project-based analysis",
-      "notes": "MIT desktop application that imports measured patterns and CIFs, searches user libraries and configured crystallographic databases, compares calculated profiles, and tracks unexplained residual peaks. Version 1.7.4, released 2026-11-25 for Windows, macOS, and Linux, adds Le Bail refinement of the accepted phases' cells and profiles with a user-set iteration count, Rwp and convergence reporting, and a separate calculation of structural phase fractions with the refined cells and scan zero held fixed; its release notes state that the published Match/Gain formulas are unchanged. Releases through 1.7.7 (2026-12-03 for Windows; macOS 1.7.6, Linux 1.7.4) change the interface and project handling; 1.7.7 also averages measurements at repeated angles, keeps measured intensities when preprocessing with plot normalization enabled, and in indexed cell refinement uses a CIF's space-group symbol and keeps independent axes in nearly cubic cells. The repository cites a Journal of Applied Crystallography article (volume 60) whose DOI still did not resolve on 2026-12-04, so no article link is given. Release notes describe software changes, not a whole-dataset scientific benchmark",
+      "notes": "MIT desktop application that imports measured patterns and CIFs, searches user libraries and configured crystallographic databases, compares calculated profiles, and tracks unexplained residual peaks. Version 1.7.4, released 2026-11-25 for Windows, macOS, and Linux, adds Le Bail refinement of the accepted phases' cells and profiles with a user-set iteration count, Rwp and convergence reporting, and a separate calculation of structural phase fractions with the refined cells and scan zero held fixed; its release notes state that the published Match/Gain formulas are unchanged. Releases through 1.7.7 (2026-12-03 for Windows; macOS 1.7.6, Linux 1.7.4) change the interface and project handling; 1.7.7 also averages measurements at repeated angles, keeps measured intensities when preprocessing with plot normalization enabled, and in indexed cell refinement uses a CIF's space-group symbol and keeps independent axes in nearly cubic cells. Version 1.7.8 (2026-12-09) restores online COD search and CIF downloads through the University of Granada mirror and switches to a reserve server when a mirror fails. The repository cites a Journal of Applied Crystallography article (volume 60) whose DOI still did not resolve on 2026-12-11, so no article link is given. Release notes describe software changes, not a whole-dataset scientific benchmark",
       "resource_links": [
         {
           "label": "ABKuznetsov/XRD_Analysis_Toolkit",
@@ -2757,13 +2782,39 @@
       ]
     },
     {
+      "id": "exodus",
+      "name": "EXODUS",
+      "category": "utility",
+      "scope_relation": "direct_pxrd",
+      "verified_at": "2026-12-11",
+      "task": "Sequential lattice-parameter refinement of known phases across large time-resolved, high-pressure powder X-ray diffraction series",
+      "notes": "GPL-3.0 Python package and Windows and macOS application (v0.1.4b, 2026-11-04) that imports integrated 1D patterns in Dioptas output formats, takes the wavelength from a pyFAI calibration file, and fits the cells of phases given as JCPDS files by Pawley-style profile refinement seeded by a third-order Birch-Murnaghan equation of state, frame by frame, with multi-phase frame ranges, pseudo-Voigt profiles, Caglioti broadening, fit statistics, and an equation-of-state fitting window. The repository README reports agreement with GSAS-II lattice parameters within experimental uncertainties and ships an Au and Ag test series starting near 9 GPa. The High Pressure Research article (published 2026-12-10) is paywalled and was not read, so no result is attributed to it",
+      "resource_links": [
+        {
+          "label": "bernhardmassani/EXODUS",
+          "url": "https://github.com/bernhardmassani/EXODUS",
+          "role": "code"
+        },
+        {
+          "label": "High Pressure Research",
+          "url": "https://doi.org/10.1080/08957959.2026.2762283",
+          "role": "paper"
+        },
+        {
+          "label": "v0.1.4b release",
+          "url": "https://github.com/bernhardmassani/EXODUS/releases/tag/EXODUS_v0.1.4b",
+          "role": "tool"
+        }
+      ]
+    },
+    {
       "id": "pyxplore",
       "name": "PyXplore / PyWPEM",
       "category": "utility",
       "scope_relation": "multimodal_pxrd",
-      "verified_at": "2026-10-05",
-      "task": "Whole-pattern effect modelling, PXRD simulation/decomposition, and structure/profile preprocessing",
-      "notes": "MIT Python package with PyPI release 2026.9.18. Its WPEM workflow supports structure and profile refinement but still requires an initial structure/CIF; the broader package also covers XPS and EXAFS. Paper benchmarks are author-reported and were not reproduced in this audit",
+      "verified_at": "2026-12-11",
+      "task": "Whole-pattern expectation-maximization (WPEM) decomposition and refinement, PXRD simulation, and structure/profile preprocessing",
+      "notes": "MIT Python package with PyPI release 2026.10.16. Its WPEM workflow supports structure and profile refinement but still requires an initial structure/CIF; the broader package also covers XPS and EXAFS. Paper benchmarks are author-reported and were not reproduced in this audit",
       "resource_links": [
         {
           "label": "arXiv",
@@ -2808,7 +2859,7 @@
       "name": "XRD-Rust",
       "category": "utility",
       "scope_relation": "direct_pxrd",
-      "verified_at": "2026-10-05",
+      "verified_at": "2026-12-11",
       "task": "Fast PXRD simulation",
       "notes": "Rust-accelerated pymatgen-style XRD calculator; the paper reports median serial-SIMD speedups of 10.7× on COD and 10.8× on MC3D, increasing to 19.5× and 15.1× with eight threads",
       "resource_links": [
