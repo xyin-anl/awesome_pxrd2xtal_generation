@@ -11,7 +11,7 @@ The blocked set and duplicate search were rechecked on 2026-10-30; no blocker ch
 updated 2026-11-13 after EXPO entered the catalog and Bragglite draft implementation PR #16
 opened. Updated 2026-11-20 after XCAPE entered the catalog and issue #19 was opened, XRDiff's
 paper-linked code became public, and the molecular-crystal PXRD Space Group Predictor was cataloged.
-Updated again 2026-11-20 when the single-phase Bragglite wrapper (PR #16) was merged. Updated 2026-11-27 after XRDiff released its datasets on Zenodo; it remains blocked on the missing checkpoint. The blocked set and duplicate search were rechecked on 2026-12-04; no blocker changed. Updated 2026-12-11 after PRISM entered the catalog without public code or weights.
+Updated again 2026-11-20 when the single-phase Bragglite wrapper (PR #16) was merged. Updated 2026-11-27 after XRDiff released its datasets on Zenodo; it remains blocked on the missing checkpoint. The blocked set and duplicate search were rechecked on 2026-12-04; no blocker changed. Updated 2026-12-11 after PRISM entered the catalog without public code or weights. Updated 2026-12-18 after PRISM released its code and weights and issue #24 was opened; the other blockers were rechecked and none changed.
 
 ## Wrapped (status in each manifest: verified, reproduced, or limited)
 
@@ -44,6 +44,7 @@ Scope: general inorganic materials. Models specialized to one material class are
 | Model | Status |
 |-------|--------|
 | XCAPE | MIT [v0.1.0 source](https://github.com/yslim1/XCAPE) with a command-line entry point, using the public MIT SevenNet package and its pretrained `7net-omni` potential. [Issue #19](https://github.com/xyin-anl/awesome_pxrd2xtal_generation/issues/19) records the open points: XCAPE reads its reference only from an ICDD PDF XML card or a CIF and needs the known cell, space group, and Z, so a wrapper must define a user-pattern input path that does not leak reference coordinates; the SevenNet checkpoint's size, checksum, and license and the inference hardware are not yet established. |
+| PRISM | MIT [source](https://github.com/WENDI-CAI/PRISM) (commit `da2f3f8`) with a command-line solver and Python API, and MIT [checkpoints](https://huggingface.co/cWendi/PRISM) with SHA-256 sums, released 2026-12-16. [Issue #24](https://github.com/xyin-anl/awesome_pxrd2xtal_generation/issues/24) records the open points: chemistry enters as SMILES (molecular solids) or a formula (inorganic solids), so the shared composition benchmark covers only the formula path; the authors ran one A800-80GB GPU per target, and memory and runtime on the 24 GB test GPU are not yet measured. |
 
 ## Later scope
 
@@ -70,4 +71,3 @@ Scope: general inorganic materials. Models specialized to one material class are
 | AGAPI-XRD | Agent/web service; its reproducibility repository (atomgptlab/agapixrd) has no license, needs an AGAPI key and external databases, and ships no standalone model. |
 | CrystalNet (deep-crystallography) | No license; no released weights found. |
 | PXtal | No public code, pretrained encoders, or prepared paired datasets were found on 2026-12-11. |
-| PRISM | The preprint promises source code, four checkpoints, and closed-loop evaluation scripts at github.com/WENDI-CAI/PRISM upon publication; that repository returned 404 on 2026-12-11. |
