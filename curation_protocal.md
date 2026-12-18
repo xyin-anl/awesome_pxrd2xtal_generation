@@ -762,6 +762,14 @@ An independent Codex (OpenAI) review received the uncommitted catalog diff, the 
 
 Validation passed: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (94 resources); `python3 -m unittest discover -s tests -v`; and `git diff --check`.
 
+## December 18 2026 inference triage
+
+41. **Post-catalog wrapper feasibility and duplicate audit - Dec 18 2026**
+    **PRISM** became feasible when its authors released MIT code (`WENDI-CAI/PRISM`, commit `da2f3f8`) with a command-line entry point and MIT checkpoints on Hugging Face without gating; its scope spans inorganic solids as well as molecular crystals and frameworks, so it is not out of focus. It moved from the blocked table to "Ready for wrapper" in `inference/TRIAGE.md`, and [issue #24](https://github.com/xyin-anl/awesome_pxrd2xtal_generation/issues/24) records the catalog PR, paper, upstream commit, weight revision and checksums, licenses, inputs, the authors' A800-80GB hardware, and the open points. Searched all open and closed issues, pull requests, remote branches, and repository-local wrappers for `PRISM`, `2612.11138`, `WENDI-CAI`, `cWendi`, `COD-206`, and `flow matching`; only catalog PRs #22 and #23 matched.
+
+- Not wrapper candidates: neuro-symbolic automated diffractometry predicts refinement parameters rather than structures and has no released checkpoint; COD-206 is a dataset. Gan Jiang's newly public Cu K-alpha retrieval weights carry no license and identify library phases rather than generate structures, so Gan Jiang stays under "Referenced, not wrapped here".
+- No other blocker changed. **XRDiff** still has no released checkpoint (no commit since Nov 26, no Hugging Face model, no new Zenodo record); **RealPXRD-Solver** (no push since Oct 2025), **PXRDGen**, **AGAPI-XRD**, **CrystalNet**, and **PXtal** are unchanged. **XCAPE** ([issue #19](https://github.com/xyin-anl/awesome_pxrd2xtal_generation/issues/19)) had no upstream commit since Nov 17.
+
 ## May 9 2026 detailed record
 
 ### Search strategy for the May 9 2026 pass
