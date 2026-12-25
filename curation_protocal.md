@@ -809,6 +809,14 @@ An independent Codex (OpenAI) review and a separate Opus 5.6 read, in two rounds
 
 Validation passed: `python3 scripts/catalog.py render`; `python3 scripts/catalog.py check` (96 resources); `python3 -m unittest discover -s tests -v`; and `git diff --check`.
 
+## December 25 2026 inference triage
+
+43. **Post-catalog wrapper feasibility and duplicate audit - Dec 25 2026**
+    **DiffraCSP** is feasible: MIT source (`Licht0812/DiffraCSP`, commit `6766ec8`) with a command-line inference entry point, and seven checkpoints in a public GitHub release without login; it targets general inorganic cells (MP-20 and PXRD-Bench), so it is not out of focus. It was added to "Ready for wrapper" in `inference/TRIAGE.md`, and [issue #26](https://github.com/xyin-anl/awesome_pxrd2xtal_generation/issues/26) records the catalog PR, paper, upstream commit, checkpoint digests, licenses, inputs, the authors' H100 timing, and the open points (no wavelength input, a single-line averaged Cu K-alpha training simulation, no shipped example pattern, and unmeasured memory on the 24 GB test GPU). Searched all open and closed issues, pull requests, remote branches, and repository-local wrappers for `DiffraCSP`, `2612.41067`, `Licht0812`, and `Twinnite`; only catalog PR #11 matched, through the XDecomposer entry.
+
+- Not wrapper candidates: SpectraNet is a dataset; the TopasAId, kaisetsu, and PyXplore updates are refinement utilities that need a starting structure; PXRDGen's corrected entry does not change its blocker.
+- No other blocker changed. **XRDiff** still has no released checkpoint (no push since Nov 26, no Hugging Face model, no new Zenodo record); **RealPXRD-Solver** (no push since Oct 2025), **PXRDGen** (code still only in the CodeOcean capsule), **AGAPI-XRD**, **CrystalNet**, and **PXtal** (no public code found) are unchanged. **XCAPE** ([issue #19](https://github.com/xyin-anl/awesome_pxrd2xtal_generation/issues/19)) has had no push since Nov 17 and **PRISM** ([issue #24](https://github.com/xyin-anl/awesome_pxrd2xtal_generation/issues/24)) none since Dec 16, so neither issue's blockers changed.
+
 ## May 9 2026 detailed record
 
 ### Search strategy for the May 9 2026 pass
