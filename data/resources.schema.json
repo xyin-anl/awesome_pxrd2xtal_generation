@@ -110,7 +110,22 @@
         "artifact_links": { "$ref": "#/$defs/links" },
         "artifact_note": { "type": "string", "minLength": 1 },
         "resource_links": { "$ref": "#/$defs/links" },
-        "inference": { "$ref": "#/$defs/inference" }
+        "inference": { "$ref": "#/$defs/inference" },
+        "group_work": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["members"],
+          "properties": {
+            "members": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "Authors of this work who are in the maintainers' group, as the paper writes them"
+            }
+          },
+          "description": "Set for work by members of the maintainers' group; such work is featured in the README and on the board"
+        }
       },
       "allOf": [
         {

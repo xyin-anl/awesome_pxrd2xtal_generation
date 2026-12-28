@@ -1175,7 +1175,16 @@
           "url": "https://github.com/AdvancedPhotonSource/OpenAlphaDiffract",
           "role": "code"
         }
-      ]
+      ],
+      "group_work": {
+        "members": [
+          "Nina Andrejevic",
+          "Ming Du",
+          "Aileen Luo",
+          "Xiangyu Yin",
+          "Mathew J. Cherukara"
+        ]
+      }
     },
     {
       "id": "lattice-bispectrum-pxrd",
@@ -2340,6 +2349,7 @@
       "category": "dataset",
       "scope_relation": "direct_pxrd",
       "verified_at": "2026-11-20",
+      "year": "2026",
       "size": ">31M simulated PXRD from 312,267 structures in paper; open MP-only model subset also available",
       "sim_exp": "Sim + Exp evaluation",
       "format": "Simulated PXRD, labels for lattice / symmetry",
@@ -2355,7 +2365,16 @@
           "url": "https://huggingface.co/linked-liszt/OpenAlphaDiffract",
           "role": "model"
         }
-      ]
+      ],
+      "group_work": {
+        "members": [
+          "Nina Andrejevic",
+          "Ming Du",
+          "Aileen Luo",
+          "Xiangyu Yin",
+          "Mathew J. Cherukara"
+        ]
+      }
     },
     {
       "id": "xqueryer-simulated-database",
@@ -2746,6 +2765,7 @@
       "category": "utility",
       "scope_relation": "direct_pxrd",
       "verified_at": "2026-12-18",
+      "year": "2026",
       "task": "Differentiable constant-wavelength PXRD simulation and batched profile fitting",
       "notes": "BSD-3-Clause PyTorch engine with automatic derivatives through crystal and profile parameters. The paper reports batched fitting more than seven times faster than serial fitting and a 68.4% reduction in lattice-parameter variability at 10% photon counts for one operando cathode series. The repository provides CPU-capable synthetic examples and reproduction scripts, but its raw experimental data and large reference arrays are not included; the paper data deposit named by the documentation was not publicly linked when checked",
       "resource_links": [
@@ -2759,7 +2779,16 @@
           "url": "https://github.com/AdvancedPhotonSource/DiffPXRD",
           "role": "code"
         }
-      ]
+      ],
+      "group_work": {
+        "members": [
+          "Xiangyu Yin",
+          "Nina Andrejevic",
+          "Ming Du",
+          "Aileen Luo",
+          "Mathew J. Cherukara"
+        ]
+      }
     },
     {
       "id": "hexrd-hexrdgui",
