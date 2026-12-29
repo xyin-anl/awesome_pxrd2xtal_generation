@@ -210,6 +210,18 @@ def validate_catalog(
                     elif check_local_paths and not (REPO_ROOT / url).exists():
                         errors.append(f"{link_location}.url does not exist: {url}")
 
+        group_work = resource.get("group_work")
+        if group_work is not None:
+            members = group_work.get("members") if isinstance(group_work, dict) else None
+            if not (
+                isinstance(members, list)
+                and members
+                and all(isinstance(member, str) and member.strip() for member in members)
+            ):
+                errors.append(
+                    f"{location}.group_work.members must list the group's authors by name"
+                )
+
         inference = resource.get("inference")
         if inference is not None:
             inference_ids.append(str(resource_id))
@@ -263,6 +275,7 @@ def validate_catalog(
 def render_generated_regions(catalog: dict[str, Any]) -> dict[str, str]:
     resources = catalog["resources"]
     return {
+        "group": _render_group(resources),
         "core-solvers": _render_core(resources),
         "pipeline-modules": _render_modules(resources),
         "datasets": _render_datasets(resources),
@@ -340,6 +353,66 @@ def _link_groups_for(resource: dict[str, Any]) -> list[tuple[str, Any]]:
             for name in INFERENCE_FIELDS
         )
     return groups
+
+
+CATEGORY_LABELS = {
+    "core_solver": "Core solver",
+    "pipeline_module": "Related module",
+    "dataset": "Dataset",
+    "utility": "Utility",
+}
+GROUP_LINK_LABELS = {
+    "paper": "Paper",
+    "code": "Code",
+    "model": "Model",
+    "data": "Data",
+    "tool": "Tool",
+    "inference": "Inference",
+    "docs": "Docs",
+    "resource": "Resource",
+}
+
+
+def _render_group(resources: list[dict[str, Any]]) -> str:
+    """The maintainers' group's own work: newest first, one line each."""
+    group = sorted(
+        (item for item in resources if item.get("group_work")),
+        key=lambda item: (
+            -int(str(item.get("year", "0"))[:4]),
+            list(CATEGORY_LABELS).index(item["category"]),
+            item["name"].casefold(),
+        ),
+    )
+    return "\n".join(_group_line(item) for item in group)
+
+
+def _group_line(item: dict[str, Any]) -> str:
+    """Name, year and kind; what it does; what it found; every public link by kind."""
+    kind = CATEGORY_LABELS[item["category"]]
+    head = f"- **{item['name']}** ({item['year']}, {kind})" if item.get("year") else f"- **{item['name']}** ({kind})"
+    what = item.get("task") or item.get("inputs_target") or item.get("format")
+    found = (
+        item.get("reported_result")
+        or item.get("reported_performance")
+        or item.get("notes")
+    )
+    parts = [head + ".", what.rstrip(".") + "."]
+    if found:
+        parts.append(found.rstrip(".") + ".")
+    links = [
+        link
+        for _, group in _link_groups_for(item)
+        if isinstance(group, list)
+        for link in group
+    ]
+    by_role = []
+    for role, label in GROUP_LINK_LABELS.items():
+        chosen = [link for link in links if link["role"] == role]
+        if chosen:
+            by_role.append(f"{label}: {_render_links(chosen)}")
+    if by_role:
+        parts.append(" · ".join(by_role))
+    return " ".join(parts)
 
 
 def _render_core(resources: list[dict[str, Any]]) -> str:

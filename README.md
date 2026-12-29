@@ -11,6 +11,17 @@ PXRD structure determination is an ill-posed inverse problem: many candidate str
 
 **Interactive board:** Explore and filter the catalog at [nodeology.ai/resources/pxrd2xtal](https://nodeology.ai/resources/pxrd2xtal).
 
+## From our group
+
+This list contains work from Xiangyu Yin and colleagues in the Computational Science and AI group of the Advanced Photon Source
+(APS), Argonne National Laboratory.
+
+<!-- BEGIN GENERATED: group -->
+- **AlphaDiffract** (2026, Related module). Crystal system, space group, and lattice parameter prediction from PXRD. Trained on >31M simulated patterns from 312,267 ICSD + Materials Project structures; RRUFF experimental benchmark: 81.7% crystal-system and 66.2% space-group accuracy in the paper. Paper: [arXiv](https://arxiv.org/abs/2603.23367) · Code: [OpenAlphaDiffract (training, simulation, inference app)](https://github.com/AdvancedPhotonSource/OpenAlphaDiffract) · Model: [Open model](https://huggingface.co/linked-liszt/OpenAlphaDiffract) · Tool: [live demo](https://huggingface.co/spaces/linked-liszt/OpenAlphaDiffract-UI) · Inference: [example inference script](https://huggingface.co/linked-liszt/OpenAlphaDiffract/blob/main/example_inference.py)
+- **AlphaDiffract simulation corpus** (2026, Dataset). Simulated PXRD, labels for lattice / symmetry. Crystal system, space group, and lattice parameter benchmark; open model/data are smaller and based on public Materials Project structures. Paper: [arXiv](https://arxiv.org/abs/2603.23367) · Model: [Open model](https://huggingface.co/linked-liszt/OpenAlphaDiffract)
+- **diffPXRD** (2026, Utility). Differentiable constant-wavelength PXRD simulation and batched profile fitting. BSD-3-Clause PyTorch engine with automatic derivatives through crystal and profile parameters. The paper reports batched fitting more than seven times faster than serial fitting and a 68.4% reduction in lattice-parameter variability at 10% photon counts for one operando cathode series. The repository provides CPU-capable synthetic examples and reproduction scripts, but its raw experimental data and large reference arrays are not included; the paper data deposit named by the documentation was not publicly linked when checked. Paper: [arXiv](https://arxiv.org/abs/2610.28564) · Code: [AdvancedPhotonSource/DiffPXRD](https://github.com/AdvancedPhotonSource/DiffPXRD)
+<!-- END GENERATED: group -->
+
 ## Scope and Taxonomy
 
 Methods, datasets, and scientific tools are in scope only when a documented and evaluated pathway consumes, produces, or analyzes a one-dimensional powder X-ray diffraction profile, or a representation demonstrably derived from one, such as a peak list, d-I list, or Le Bail-extracted structure-factor amplitudes. A structure source may be retained as supporting substrate only when a named cataloged PXRD workflow directly uses it; the ability to calculate a pattern from an arbitrary CIF is not sufficient by itself.
